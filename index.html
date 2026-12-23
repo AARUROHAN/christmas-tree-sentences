@@ -3,27 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy Birthday Gugu</title>
+<title>Christmas tree of sentences · Aaru ki jaanana</title>
 <style>
   html, body { margin: 0; height: 100%; background: #04060a; overflow: hidden; font-family: system-ui, sans-serif; }
   #ui { position: fixed; left: 12px; top: 12px; display: flex; gap: 8px; z-index: 2; }
   button { background: #12201a; color: #ffe2a8; border: 1px solid #3c5a48; border-radius: 8px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
-  #birthday-wish { position: fixed; left: 50%; top: 24px; z-index: 2; transform: translate(-50%, -12px); margin: 0; color: #fff4c7; font-family: Georgia, "Times New Roman", serif; font-size: clamp(22px, 4vw, 48px); line-height: 1; text-align: center; letter-spacing: 3px; text-shadow: 0 0 8px #ffb84d, 0 0 24px rgba(255, 184, 77, .75); opacity: 0; transition: opacity .8s ease, transform .8s ease; pointer-events: none; white-space: nowrap; }
-  #birthday-wish.show { opacity: 1; transform: translate(-50%, 0); }
   #credit { position: fixed; right: 12px; bottom: 10px; color: #cfd8d2; font-size: 12px; opacity: .55; }
 </style>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 </head>
 <body>
-<div id="birthday-wish">HAPPY BIRTHDAY GUGU</div>
-<div id="ui"><button id="replay">🎂 Write it again</button></div>
-<div id="credit">made by @arpita_techai</div>
+<div id="ui"><button id="replay">🎄 Write it again</button></div>
+<div id="credit">made by Aaru ki jaanana</div>
 <script type="module">
-// A birthday tree written with wishes for Gugu.
+// A Christmas tree written with "Merry Christmas" in many languages.
 // Every branch is one long sentence, bent along the branch; twigs are shorter sentences growing out of it.
 // The tree writes itself from the bottom up, then the lights come on, gifts drop and snow falls.
 // Drag to look around (it also turns by itself), scroll to zoom.
-// by @arpita_techai — a simple starter version, change anything you like.
+// by Aaru ki jaanana — a simple starter version, change anything you like.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -32,10 +29,10 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 // ---------------------------------------------------------------- settings
-const WORDS = ['Happy Birthday Gugu', 'Happy Birthday', 'Gugu Rocks', 'Many Many Happy Returns', 'Make a Wish',
-  'Celebrate Gugu', 'Lots of Love Gugu', 'Shine Bright Gugu', 'Another Year of Magic', 'Birthday Queen Gugu',
-  'Gugu Day', 'Wishing You Joy', 'Love You Gugu', 'Best Day Ever', 'Cheers to Gugu', 'Sweet Gugu',
-  'Forever Smiling', 'Stay Happy Gugu', 'Amazing Gugu', 'Party Time', 'Today Is Your Day'];
+const WORDS = ['Merry Christmas', 'Feliz Navidad', 'Joyeux Noël', 'Frohe Weihnachten', 'Buon Natale', 'Feliz Natal', 'Vrolijk kerstfeest',
+  'God jul', 'Wesołych Świąt', 'Veselé Vánoce', 'Boldog karácsonyt', 'С Рождеством', 'Καλά Χριστούγεννα', 'Mutlu Noeller',
+  'メリークリスマス', '메리 크리스마스', '圣诞快乐', 'Giáng sinh vui vẻ', 'Selamat Natal', 'Maligayang Pasko', 'Krismasi Njema',
+  'Nollaig Shona', 'Mele Kalikimaka', 'Bon Nadal', 'Gleðileg jól', 'Sretan Božić'];
 const TREE_HEIGHT = 4.3, TREE_RADIUS = 1.7;   // size of the tree
 const LEVELS = 20;                             // rings of branches, bottom to top
 const BUILD_TIME = 6;                          // seconds to write the whole tree
@@ -172,12 +169,10 @@ scene.add(new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: 0xc8d4f0, 
 
 // ---------------------------------------------------------------- animate
 let t0 = performance.now();
-const birthdayWish = document.getElementById('birthday-wish');
-document.getElementById('replay').onclick = () => { t0 = performance.now(); birthdayWish.classList.remove('show'); };
+document.getElementById('replay').onclick = () => { t0 = performance.now(); };
 const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = clock.getDelta(), t = (performance.now() - t0) / 1000;
-  birthdayWish.classList.toggle('show', t >= BUILD_TIME);
   U.uT.value = t; U.uLights.value = Math.min(1, Math.max(0, (t - LIGHTS_ON) / 2));
   star.material.opacity = Math.min(1, Math.max(0, (t - BUILD_TIME + 0.4) / 0.4));
   glow.intensity = 5 * U.uLights.value;

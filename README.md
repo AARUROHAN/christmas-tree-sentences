@@ -1,8 +1,8 @@
-# 🎄 Christmas tree of sentences
+# 🎂 Happy Birthday Gugu — Birthday tree
 
-*"I wrote "Merry Christmas" 12,000 times… till it became a tree."*
+*"I wrote "Happy Birthday Gugu" again and again… till it became a glowing birthday tree."*
 
-A Christmas tree written with **"Merry Christmas"** in 26 languages. Every branch is one long sentence, bent along the branch, and every twig is a shorter sentence growing out of it. The tree writes itself from the bottom up with a glowing pen, then the star comes on, hundreds of lights pop on and twinkle, gifts drop under the tree and snow falls. The camera keeps circling the tree.
+A birthday tree written with wishes for **Gugu**. Every branch is formed from birthday phrases, and the tree writes itself from the bottom up with a glowing pen. The title appears at the top, lights and gifts come on, and the camera keeps circling the tree.
 
 Made by **[@arpita_techai](https://instagram.com/arpita_techai)**.
 
